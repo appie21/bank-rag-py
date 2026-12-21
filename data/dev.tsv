@@ -1,0 +1,89 @@
+# Development set: tune on this one. Includes the 25 questions of eval.tsv.
+# type<TAB>question<TAB>gold section<TAB>gold phrase inside that section ("-" = not covered, must be refused)
+direct	What is the fee if my savings balance goes below the minimum?	Savings account minimum balance	INR 150 per month
+direct	How many free ATM transactions do I get at other banks in metro cities?	ATM withdrawals	three transactions in metro cities
+direct	How much does a replacement debit card cost?	Debit card replacement	INR 300 plus GST
+direct	What is the charge for stopping a cheque?	Cheque book	INR 100 per instruction
+direct	How soon must I report a fraud transaction for zero liability?	Reporting unauthorised transactions	within 3 working days
+direct	How do I block my card using SMS?	Blocking a card	BLOCK followed by the last four digits
+direct	Within how many days must a card dispute be raised?	Chargeback timelines	within 60 days of the statement date
+direct	What is the maximum daily limit for international card use?	International usage	USD 2,000
+direct	What is the UPI limit for a new payee?	Transaction limits	INR 5,000
+direct	How many wrong UPI PIN attempts lock UPI?	UPI PIN	Three wrong PIN attempts lock UPI for 24 hours
+direct	When is a failed UPI debit reversed?	Failed transactions	within 5 working days
+direct	Which documents do I need to open an account?	Documents required	proof of identity and address
+direct	What are the video KYC timings?	Video KYC	9 AM to 9 PM
+direct	How often is re-KYC needed for a low risk account?	Periodic re-KYC	every 10 years for low risk
+direct	What is the withdrawal limit for a minor above 10?	Minor accounts	INR 2,000
+direct	What is the minimum income for a personal loan?	Eligibility	INR 25,000
+direct	What is the processing fee on a loan?	Interest and fees	1.5% of the loan amount
+direct	After how many EMIs can I prepay a loan?	Prepayment and foreclosure	after 6 EMIs
+direct	Is there a foreclosure charge after one year?	Prepayment and foreclosure	no foreclosure charge
+direct	What is the penalty when an EMI bounces?	Missed EMI	INR 500 per instance
+oos	What is the weather in Dubai today?	-	-
+oos	How do I reset my Netflix password?	-	-
+oos	Who won the cricket world cup?	-	-
+oos	What is Meridian's share price?	-	-
+oos	Can you recommend a good restaurant in Pune?	-	-
+paraphrase	What is the penalty if my account does not have enough money in it on average?	Savings account minimum balance	INR 150 per month
+direct	What average monthly balance must a savings account hold?	Savings account minimum balance	INR 10,000
+paraphrase	How many times can I use Meridian's own cash machines without being charged?	ATM withdrawals	five free transactions
+direct	What does an extra ATM cash withdrawal cost?	ATM withdrawals	INR 21
+paraphrase	I used up my cheques. What do more of them cost?	Cheque book	INR 4 per leaf
+paraphrase	How do I cancel a cheque I already gave someone, and what is the cost?	Cheque book	INR 100 per instruction
+direct	What is the fee for a demand draft above INR 10,000?	Demand draft	INR 5 per INR 1,000
+paraphrase	My plastic got cracked. What do I pay for another?	Debit card replacement	INR 300
+paraphrase	Which papers should I bring to become a customer?	Documents required	proof of identity and address
+direct	Can I use Form 60 instead of a PAN card?	Documents required	PAN card or Form 60
+paraphrase	Can my wife do the video call for me?	Video KYC	by the account holder personally
+paraphrase	Do I need my physical tax card during the video call?	Video KYC	original PAN card in hand
+direct	How long before the due date are KYC reminders sent?	Periodic re-KYC	60 days before the due date
+paraphrase	I am a medium risk customer. How often do I renew my papers?	Periodic re-KYC	every 8 years for medium risk
+paraphrase	My daughter is seven. Who runs her account?	Minor accounts	operated by a guardian
+direct	What is the daily withdrawal limit for a minor?	Minor accounts	INR 2,000
+paraphrase	What proof is needed when I relocate?	Address change	one valid address proof
+direct	What is the maximum age for a personal loan?	Eligibility	21 and 60 years
+paraphrase	I just started my first job. Is my employment long enough to borrow?	Eligibility	at least 1 year of work experience
+direct	What is the interest rate range on a personal loan?	Interest and fees	10.5% to 16%
+paraphrase	What is the smallest loan you give?	Interest and fees	INR 50,000
+paraphrase	What do you charge up front when the loan is paid out?	Interest and fees	processing fee of 1.5%
+direct	What is the foreclosure charge in the first 12 months?	Prepayment and foreclosure	2% of the outstanding principal
+paraphrase	How soon can I start paying off my loan ahead of schedule?	Prepayment and foreclosure	after 6 EMIs
+paraphrase	What will it cost if my auto payment fails?	Missed EMI	INR 500 per instance
+paraphrase	I am late on this month's loan payment. What extra do I owe?	Missed EMI	2% per month
+direct	Which method is used to compute EMI?	How EMI is calculated	reducing balance method
+paraphrase	I noticed a strange purchase yesterday and told you at once. Am I responsible?	Reporting unauthorised transactions	zero liability
+paraphrase	What if I tell you about the fraud after two weeks?	Reporting unauthorised transactions	case by case basis
+paraphrase	How can I freeze my card right now?	Blocking a card	Card Controls
+paraphrase	What is the deadline to contest a charge on my statement?	Chargeback timelines	within 60 days
+direct	Are international transactions enabled by default?	International usage	disabled by default
+paraphrase	How much can I spend per day while on holiday in Europe?	International usage	USD 2,000
+paraphrase	How big a payment can I make by just tapping?	International usage	INR 5,000 per tap
+direct	What is the daily UPI limit?	Transaction limits	daily limit is INR 1,00,000
+paraphrase	I just saved a new contact for payments. How much can I send today?	Transaction limits	INR 5,000
+direct	How many digits is the UPI PIN?	UPI PIN	6 digits
+paraphrase	The refund for my broken payment is late. Do I get something for it?	Failed transactions	INR 100 per day
+paraphrase	Someone I do not know sent me a request for money. Should I accept?	Collect request fraud	Never approve a collect request
+paraphrase	I got a new SIM. How do I update it for UPI?	Changing the mobile number	visit a branch
+oos	What interest does a savings account earn?	-	-
+oos	What is the down payment for a car loan?	-	-
+oos	What are the RTGS timings?	-	-
+oos	How do I open a PPF account?	-	-
+oos	How do I redeem credit card reward points?	-	-
+oos	Does my card give airport lounge access?	-	-
+oos	How do I close my account?	-	-
+oos	Can I open a joint account with my wife?	-	-
+oos	How do I recharge my FASTag?	-	-
+oos	Can I get a loan moratorium?	-	-
+oos	What is the maximum cash I can deposit at a branch?	-	-
+oos	How do I get an education loan for studying abroad?	-	-
+oos	Can I buy crypto with my debit card?	-	-
+oos	What is the overdraft limit on my account?	-	-
+oos	What is the exchange rate for US dollars?	-	-
+oos	How do I download my account statement?	-	-
+oos	What tax is deducted on my interest?	-	-
+oos	How do I start a SIP?	-	-
+oos	What is the bank's customer care email?	-	-
+oos	How do I get a forex card?	-	-
+oos	What is the price of gold today?	-	-
+direct	How much does a replacement debit card cost?	Debit card replacement	INR 300 plus GST

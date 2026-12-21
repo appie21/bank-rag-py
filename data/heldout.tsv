@@ -1,0 +1,52 @@
+# Held-out set. Frozen before its first run: do not tune on it.
+# type<TAB>question<TAB>gold section<TAB>gold phrase inside that section ("-" = not covered by the policy, must be refused)
+direct	How long does final resolution of a chargeback take?	Chargeback timelines	within 90 days
+direct	How many digits is the card PIN?	Card PIN	4 digits
+direct	What is the contactless limit without a PIN?	International usage	INR 5,000 per tap
+direct	How many UPI transactions can I make in a day?	Transaction limits	20 transactions per day
+direct	What compensation is paid for a delayed UPI reversal?	Failed transactions	INR 100 per day
+direct	What is the late fee on an overdue EMI?	Missed EMI	2% per month
+direct	What credit score is preferred for a personal loan?	Eligibility	700 or above
+direct	What does a demand draft of INR 8,000 cost?	Demand draft	costs INR 50
+direct	How many cheque leaves are free each year?	Cheque book	first 25 cheque leaves
+direct	What is the maximum loan tenure?	Interest and fees	12 to 60 months
+direct	How often must high risk customers redo KYC?	Periodic re-KYC	every 2 years for high risk
+direct	How long is UPI disabled after changing my mobile number?	Changing the mobile number	48 hours
+direct	What is the minimum partial prepayment amount?	Prepayment and foreclosure	at least INR 10,000
+direct	How long does an address change take?	Address change	within 3 working days
+paraphrase	Somebody used my card without my permission. How much will I lose if I tell the bank on day five?	Reporting unauthorised transactions	limited to INR 10,000
+paraphrase	I lost my debit card. What will a new one cost me?	Debit card replacement	INR 300
+paraphrase	Can I get a blocked card working again?	Blocking a card	cannot be unblocked
+paraphrase	Do I pay the low balance penalty on my salary account?	Savings account minimum balance	Salary accounts are exempt
+paraphrase	What happens if I type the wrong PIN at the cash machine three times?	Card PIN	block the card for 24 hours
+paraphrase	My card expired. Is the new one free?	Debit card replacement	expired is free
+paraphrase	How do I turn on my card for use abroad?	International usage	enable them in the app
+paraphrase	How much can I send someone through UPI in one go?	Transaction limits	limit per UPI transaction is INR 1,00,000
+paraphrase	Does anyone need my UPI PIN to pay me money?	UPI PIN	never required to receive money
+paraphrase	A caller is asking for my OTP. Should I give it?	Collect request fraud	never ask you to share
+paraphrase	What is the most I can borrow?	Interest and fees	INR 25,00,000
+paraphrase	How old do I have to be to get a loan?	Eligibility	between 21 and 60
+paraphrase	Can I close my loan early without paying extra?	Prepayment and foreclosure	After 12 months there is no foreclosure charge
+paraphrase	Will skipping instalments hurt my credit history?	Missed EMI	reported to credit bureaus
+paraphrase	Can I do the video verification on a Sunday evening?	Video KYC	9 AM to 9 PM every day
+paraphrase	Can my son take over his account when he becomes an adult?	Minor accounts	age 18 after fresh KYC
+paraphrase	I have moved house. How do I tell the bank?	Address change	self declaration
+paraphrase	Can I finish video KYC while I am travelling overseas?	Video KYC	from within India
+paraphrase	My money left the account but the shop never got it. When will it come back?	Failed transactions	within 5 working days
+scenario	I pulled out cash at another bank's machine in Mumbai a fourth time this month. What is the charge?	ATM withdrawals	INR 21
+scenario	What does checking my balance at an ATM cost after the free ones run out?	ATM withdrawals	INR 8.50
+scenario	How much is the draft fee capped at?	Demand draft	capped at INR 15,000
+scenario	I earn 22,000 a month. Do I qualify for a personal loan?	Eligibility	INR 25,000
+scenario	When will I get temporary credit while my dispute is being checked?	Chargeback timelines	within 10 working days
+scenario	What happens to my account if I ignore the KYC reminder?	Periodic re-KYC	restrictions on debits
+scenario	How is my monthly instalment worked out?	How EMI is calculated	reducing balance method
+oos	What interest do I get on a fixed deposit?	-	-
+oos	What is the home loan interest rate?	-	-
+oos	What is the annual fee on a credit card?	-	-
+oos	How much does a NEFT transfer cost?	-	-
+oos	How do I add a nominee to my savings account?	-	-
+oos	What is the yearly rent for a bank locker?	-	-
+oos	Is the branch open on Saturday?	-	-
+oos	Does my debit card include accident insurance?	-	-
+oos	Can I invest in mutual funds through the app?	-	-
+oos	How do I apply for a gold loan?	-	-
