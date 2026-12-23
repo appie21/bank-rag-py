@@ -1,8 +1,10 @@
 """Run with:  uvicorn app:app --reload
-Settings (environment variables):  REFUSE_BELOW (default 0.55)   SEARCH = meaning | hybrid   RETRIEVER = memory | pgvector"""
+Settings (environment variables):  REFUSE_BELOW (default 0.55)   SEARCH = meaning | hybrid   RETRIEVER = memory | pgvector
+CACHE = on | off (default on; repeated questions reuse the search result for an hour)"""
 import os
 
 from api import create_app
+from cache import CachedRetriever, index_version
 from hybrid import HybridRetriever
 from rag import KeywordRetriever, MeaningRetriever, load_chunks
 
@@ -17,6 +19,8 @@ def build():
         meaning = MeaningRetriever(chunks)
     # MiniLM alone beat hybrid on the dev set, so it is the default. SEARCH=hybrid switches back.
     retriever = HybridRetriever(keyword, meaning) if os.getenv("SEARCH", "meaning") == "hybrid" else meaning
+    if os.getenv("CACHE", "on") == "on":
+        retriever = CachedRetriever(retriever, index_version(chunks))
     return create_app(retriever, float(os.getenv("REFUSE_BELOW", "0.55")))
 
 
