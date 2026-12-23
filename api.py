@@ -1,5 +1,6 @@
 """Day 2: the web API. No heavy imports here, so tests can use it with a fake retriever."""
 import re
+import time
 from typing import Annotated, Optional
 
 from fastapi import FastAPI
@@ -27,7 +28,7 @@ class AskOut(BaseModel):
     score: Optional[float] = None
 
 
-def create_app(retriever, threshold: float) -> FastAPI:
+def create_app(retriever, threshold: float, log=None) -> FastAPI:
     app = FastAPI(title="Bank policy RAG")
 
     @app.get("/health")
@@ -36,7 +37,20 @@ def create_app(retriever, threshold: float) -> FastAPI:
 
     @app.post("/ask", response_model=AskOut)
     def ask(body: AskIn):
-        q = body.question
+        started, out = time.perf_counter(), None
+        try:
+            out = answer(body.question)
+            return out
+        finally:                                          # runs for answers, refusals and crashes
+            if log:
+                searched = out is not None and out.reason != "blocked_input"
+                log.write(status="ok" if out else "error", ms=round((time.perf_counter() - started) * 1000, 3),
+                          refused=out.refused if out else None, reason=out.reason if out else None,
+                          score=out.score if out else None,
+                          cache_hit=getattr(retriever, "last_hit", None) if searched else None,
+                          tokens_in=0, tokens_out=0, cost_micros=0)      # no paid model yet
+
+    def answer(q: str) -> AskOut:
         if INJECTION.search(q):                                   # the guard runs BEFORE any search
             return AskOut(answer=BLOCKED, refused=True, reason="blocked_input")
         (chunk, score), = retriever.search(q, 1)
