@@ -1,0 +1,18 @@
+# Local test database only. The password is a throwaway for your laptop.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: ragdb
+    ports:
+      - "5433:5432"          # 5433 so it cannot clash with a Postgres you may already have
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d ragdb"]
+      interval: 3s
+      retries: 20
+volumes:
+  pgdata:
