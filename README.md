@@ -9,7 +9,7 @@ This is a Python port of my Kotlin project [bank-policy-rag](https://github.com/
 - `eval.py` measures hit@1 and hit@3 with a 95% Wilson interval, tunes a refusal threshold on a dev set only, then runs a held-out set.
 - `hybrid.py` merges the keyword and meaning rankings with reciprocal rank fusion. `eval_hybrid.py` compares all three.
 - `api.py` and `app.py` serve `POST /ask` with FastAPI: a passage with its citation, or a refusal.
-- `store_pg.py` and `docker-compose.yml` store the vectors in Postgres with pgvector (written, not run yet).
+- `store_pg.py` and `docker-compose.yml` store the vectors in Postgres with pgvector. Optional: the default search runs in memory.
 - `data/` holds the documents, 87 dev questions and 50 held-out questions (40 answerable, 10 out of scope).
 - `tests/` has 14 tests: chunker, data loaders, rank fusion and the API. They use a fake retriever, so they need no model.
 
@@ -33,6 +33,9 @@ With the threshold chosen on dev only:
 | Hybrid (RRF) | 0.60 | 28 of 61 | 14 of 40 | 26 | 9 of 10 |
 
 Neither gave a wrong passage to an answerable question at these thresholds. The API uses MiniLM alone, because it also did better on the dev set. `SEARCH=hybrid` switches it.
+
+## Same results from Postgres
+`python eval_hybrid.py --pg` reads the vectors from Postgres 16 with pgvector in Docker. Every count in the two tables above came out the same as the in-memory run. That shows the SQL search is equivalent. It says nothing about speed: with 30 rows there is nothing to gain, and I have not measured it.
 
 ## Refusal threshold
 If the best chunk scores below a threshold, the system refuses instead of answering. The threshold is chosen on the dev questions only, then the held-out questions are run. Two scoring rules were tried:
@@ -61,6 +64,9 @@ The answer is the retrieved passage itself. Settings are environment variables: 
     python eval.py --no-meaning         # keyword only, works offline
     python eval.py                      # adds MiniLM; the first run downloads the model
     python eval_hybrid.py               # keyword, MiniLM and hybrid side by side
+    docker compose up -d                # optional: Postgres with pgvector
+    python store_pg.py                  # stores the 30 chunks
+    python eval_hybrid.py --pg          # same scores, vectors read from Postgres
     uvicorn app:app                     # then open http://127.0.0.1:8000/docs
 
 ## Known limits
@@ -68,11 +74,11 @@ The answer is the retrieved passage itself. Settings are environment variables: 
 - At a threshold of 0.40, 6 of the 10 held-out out-of-scope questions still got an answer, so a single score threshold is not enough on its own.
 - The held-out set has now been used for several comparisons, so treat it as less independent than a fresh one.
 - The API's injection guard is a short pattern list. It stops obvious attacks, not a determined attacker.
-- The Postgres path has not been run, and speed has not been measured.
+- Speed has not been measured, in memory or in Postgres. The database login in `docker-compose.yml` is a local test value.
 - There is no language model and no answer generation yet: the code finds passages, it does not write answers.
 
 ## Planned next
-Run the Postgres path, then add caching and monitoring.
+Caching, then monitoring.
 
 ## License
 MIT, see `LICENSE`.
