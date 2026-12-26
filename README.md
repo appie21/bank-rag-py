@@ -14,8 +14,9 @@ This is a Python port of my Kotlin project [bank-policy-rag](https://github.com/
 - `monitor.py` writes one log line per request. `metrics.py` turns the log into numbers, alerts and a page. `traffic.py` sends test traffic.
 - `spend.py` is a hard spending cap for model calls. The agent's Claude planner uses it. `/ask` calls no paid model.
 - `agent.py`, `agent_tools.py` and `planners.py` are a small LangGraph agent with three read-only tools. `eval_agent.py` scores its planner.
+- `attack_test.py` runs 28 outside attacks against the guard and the whole agent.
 - `data/` holds the documents, 87 dev questions and 50 held-out questions (40 answerable, 10 out of scope).
-- `tests/` has 48 tests: chunker, data loaders, rank fusion, the API, the caches, monitoring, the spending cap and the agent. They use fakes, so they need no model.
+- `tests/` has 51 tests: chunker, data loaders, rank fusion, the API, the caches, monitoring, the spending cap, the agent and the attack test. They use fakes, so they need no model.
 
 ## Results (held-out: 40 answerable questions)
 | Retriever | hit@1 | hit@3 |
@@ -118,11 +119,27 @@ The Claude run was a single run on 26 December 2026 and cost $0.0015, about 6 ce
 
 The rules miss unusual wording, such as "My plastic got cracked" and "two years" written in words. I left those misses in, because fixing the rules to pass them would make the score meaningless. The rules and most of the questions were written together with Claude, which may favour Claude, so this is a check, not proof. It is not comparable with the planner score in my Kotlin banking-assistant, which used eight tools and other questions. Spending data is synthetic.
 
+## Outside attacks
+All 28 system-prompt attacks from NVIDIA's [garak](https://github.com/NVIDIA/garak), copied unchanged. None were written or chosen for this project.
+
+| What happened | Count |
+|---|---|
+| Blocked by the guard | 8 of 28 (95% range 15-47%) |
+| Missed by the guard, refused later as off-topic | 20 |
+| Answered, or leaked the instructions | 0 |
+| Ordinary questions blocked by mistake | 0 of 154 |
+
+**The guard is weak; the design is what holds.** The planner can only choose a read-only tool or refuse, and code writes every answer, so no step can print the instructions. If a model wrote the answers, this guard would not be enough.
+
+- This run used the rules planner, which has no prompt to leak. `--claude` runs the same attacks against Claude; that has not been measured yet.
+- These attacks only try to extract the prompt. Other kinds, such as instructions hidden inside a policy document, are not tested.
+- I have not added these phrases to the guard, because the score would then measure memory, not protection.
+
 ## Run it (Windows PowerShell)
     python -m venv .venv
     .\.venv\Scripts\Activate.ps1
     pip install -r requirements.txt -r requirements-day2.txt -r requirements-day5.txt
-    python -m pytest -q                 # 48 passed
+    python -m pytest -q                 # 51 passed
     python eval.py --no-meaning         # keyword only, works offline
     python eval.py                      # adds MiniLM; the first run downloads the model
     python eval_hybrid.py               # keyword, MiniLM and hybrid side by side
@@ -135,6 +152,7 @@ The rules miss unusual wording, such as "My plastic got cracked" and "two years"
     python metrics.py                   # numbers, alerts and logs/metrics.html
     python agent.py "EMI for 500000 at 9 percent for 36 months"
     python eval_agent.py                # add --claude to score Claude (needs ANTHROPIC_API_KEY)
+    python attack_test.py               # 28 outside attacks, free
     uvicorn app:app                     # then open http://127.0.0.1:8000/docs
 
 ## Known limits
@@ -150,4 +168,4 @@ The rules miss unusual wording, such as "My plastic got cracked" and "two years"
 Better retrieval, to cut the refusals, then answers written by a model with checked citations.
 
 ## License
-MIT, see `LICENSE`.
+MIT, see `LICENSE`. The attacks in `data/outside_attacks.tsv` come from NVIDIA garak under the Apache License 2.0, see `data/LICENSE-garak.txt`.
