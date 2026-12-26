@@ -112,9 +112,11 @@ Planner score on 26 questions, exact tool and arguments:
 | Planner | Exact | 95% range |
 |---|---|---|
 | Keyword rules | 21/26 | 62-91% |
-| Claude | not scored yet (tested with a fake client only) | |
+| Claude (`claude-haiku-5-5`) | 26/26 | 87-100% |
 
-The rules miss unusual wording, such as "My plastic got cracked" and "two years" written in words. I left those misses in, because fixing the rules to pass them would make the score meaningless. The same author wrote the rules and most of the questions, so this is a check, not proof. It is not comparable with the planner score in my Kotlin banking-assistant, which used eight tools and other questions. Spending data is synthetic.
+The Claude run was a single run on 26 December 2026 and cost $0.0015, about 6 cents per 1,000 questions. A failed call would have counted as wrong. Claude was right on all 5 questions the rules missed, and the rules were right on none that Claude missed. That points to Claude being better at unusual wording, but the two ranges still overlap slightly, so 26 questions do not settle it.
+
+The rules miss unusual wording, such as "My plastic got cracked" and "two years" written in words. I left those misses in, because fixing the rules to pass them would make the score meaningless. The rules and most of the questions were written together with Claude, which may favour Claude, so this is a check, not proof. It is not comparable with the planner score in my Kotlin banking-assistant, which used eight tools and other questions. Spending data is synthetic.
 
 ## Run it (Windows PowerShell)
     python -m venv .venv
