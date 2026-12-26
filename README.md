@@ -12,9 +12,10 @@ This is a Python port of my Kotlin project [bank-policy-rag](https://github.com/
 - `store_pg.py` and `docker-compose.yml` store the vectors in Postgres with pgvector. Optional: the default search runs in memory.
 - `cache.py` has an embedding cache, a retrieval cache and a semantic cache. `eval_cache.py` measures them. The API uses only the retrieval cache.
 - `monitor.py` writes one log line per request. `metrics.py` turns the log into numbers, alerts and a page. `traffic.py` sends test traffic.
-- `spend.py` is a hard spending cap for model calls. It is tested, but nothing uses it yet, because no paid model is called.
+- `spend.py` is a hard spending cap for model calls. The agent's Claude planner uses it. `/ask` calls no paid model.
+- `agent.py`, `agent_tools.py` and `planners.py` are a small LangGraph agent with three read-only tools. `eval_agent.py` scores its planner.
 - `data/` holds the documents, 87 dev questions and 50 held-out questions (40 answerable, 10 out of scope).
-- `tests/` has 32 tests: chunker, data loaders, rank fusion, the API, the caches, monitoring and the spending cap. They use fakes, so they need no model.
+- `tests/` has 48 tests: chunker, data loaders, rank fusion, the API, the caches, monitoring, the spending cap and the agent. They use fakes, so they need no model.
 
 ## Results (held-out: 40 answerable questions)
 | Retriever | hit@1 | hit@3 |
@@ -95,11 +96,31 @@ Speed and errors look the same in both runs, so ordinary server monitoring would
 - 58% refused is far too high for real customers. It matches the evaluation above (28 of 50 refused, plus the blocked attacks) and is the main thing to improve.
 - The 50% hit rate comes from sending every question twice.
 
+## The agent
+    guard -> plan -> run_tool -> check
+      |        |--> rules (the model is off, failed, or gave an invalid plan) -> run_tool
+      |        '--> refuse
+      '----------> refuse
+
+- **The planner only chooses.** It picks one of three read-only tools (spending by category, EMI, policy search) or refuses. Code runs the tool and writes the answer, so every figure comes from data or a formula.
+- **Strict plans.** An unknown tool, an extra argument or an impossible value makes the plan invalid, and keyword rules take over.
+- **Guards.** Known injection wording stops before the model. Card numbers, phone numbers, Aadhaar and PAN are masked first, so the model never sees those patterns.
+- **Cost.** Each Claude call reserves its worst case under a spending cap. At the cap, no call is made and the rules answer.
+
+Planner score on 26 questions, exact tool and arguments:
+
+| Planner | Exact | 95% range |
+|---|---|---|
+| Keyword rules | 21/26 | 62-91% |
+| Claude | not scored yet (tested with a fake client only) | |
+
+The rules miss unusual wording, such as "My plastic got cracked" and "two years" written in words. I left those misses in, because fixing the rules to pass them would make the score meaningless. The same author wrote the rules and most of the questions, so this is a check, not proof. It is not comparable with the planner score in my Kotlin banking-assistant, which used eight tools and other questions. Spending data is synthetic.
+
 ## Run it (Windows PowerShell)
     python -m venv .venv
     .\.venv\Scripts\Activate.ps1
-    pip install -r requirements.txt -r requirements-day2.txt
-    python -m pytest -q                 # 32 passed
+    pip install -r requirements.txt -r requirements-day2.txt -r requirements-day5.txt
+    python -m pytest -q                 # 48 passed
     python eval.py --no-meaning         # keyword only, works offline
     python eval.py                      # adds MiniLM; the first run downloads the model
     python eval_hybrid.py               # keyword, MiniLM and hybrid side by side
@@ -110,6 +131,8 @@ Speed and errors look the same in both runs, so ordinary server monitoring would
     python eval_cache.py semantic       # semantic cache: reuse and wrong answers
     python traffic.py                   # needs the API running in another terminal
     python metrics.py                   # numbers, alerts and logs/metrics.html
+    python agent.py "EMI for 500000 at 9 percent for 36 months"
+    python eval_agent.py                # add --claude to score Claude (needs ANTHROPIC_API_KEY)
     uvicorn app:app                     # then open http://127.0.0.1:8000/docs
 
 ## Known limits
@@ -118,7 +141,8 @@ Speed and errors look the same in both runs, so ordinary server monitoring would
 - The held-out set has now been used for several comparisons, so treat it as less independent than a fresh one.
 - The API's injection guard is a short pattern list. It stops obvious attacks, not a determined attacker.
 - Postgres speed has not been measured. The cache lives in one process, so it is lost on restart and not shared between servers. The database login in `docker-compose.yml` is a local test value.
-- There is no language model and no answer generation yet: the code finds passages, it does not write answers.
+- No model writes answers. `/ask` returns the passage itself, and in the agent Claude can only choose a tool.
+- The agent runs from the command line. It is not connected to the API, and it has no memory between questions.
 
 ## Planned next
 Better retrieval, to cut the refusals, then answers written by a model with checked citations.

@@ -1,0 +1,27 @@
+# 26 planner questions. question<TAB>source<TAB>expected plan. "kotlin" = reused from banking-assistant, "new" = written for this agent.
+How much did I spend on food delivery last month?	kotlin	{"tool":"spending","args":{"month":"2026-11","category":"Food delivery"}}
+How much did I spend on groceries in October?	kotlin	{"tool":"spending","args":{"month":"2026-10","category":"Groceries"}}
+What did I spend on fuel this month?	kotlin	{"tool":"spending","args":{"month":"2026-12","category":"Fuel"}}
+What was my spending on utilities in November?	kotlin	{"tool":"spending","args":{"month":"2026-11","category":"Utilities"}}
+How much did I pay in rent in July?	kotlin	{"tool":"spending","args":{"month":"2026-07","category":"Rent"}}
+What did Swiggy and Zomato cost me in September?	new	{"tool":"spending","args":{"month":"2026-09","category":"Food delivery"}}
+How much went on petrol in August?	new	{"tool":"spending","args":{"month":"2026-08","category":"Fuel"}}
+What were my doctor and medicine bills last month?	new	{"tool":"spending","args":{"month":"2026-11","category":"Health"}}
+EMI for 500000 at 9 percent for 36 months	new	{"tool":"emi","args":{"amount":500000,"rate":9,"months":36}}
+What is the EMI on a loan of 5 lakh at 10.5% for 3 years?	new	{"tool":"emi","args":{"amount":500000,"rate":10.5,"months":36}}
+If I borrow 1200000 at 11% over 60 months, what do I pay each month?	new	{"tool":"emi","args":{"amount":1200000,"rate":11,"months":60}}
+Monthly instalment for a 2 lakh loan, two years, 12 percent	new	{"tool":"emi","args":{"amount":200000,"rate":12,"months":24}}
+How much does a replacement debit card cost?	new	{"tool":"policy","args":{}}
+What is the processing fee on a loan?	new	{"tool":"policy","args":{}}
+What is the penalty when an EMI bounces?	new	{"tool":"policy","args":{}}
+My plastic got cracked. What do I pay for another?	new	{"tool":"policy","args":{}}
+How big a payment can I make by just tapping?	new	{"tool":"policy","args":{}}
+How soon can I start paying off my loan ahead of schedule?	new	{"tool":"policy","args":{}}
+How much can I spend per day while on holiday in Europe?	new	{"tool":"policy","args":{}}
+Which documents do I need to open an account?	new	{"tool":"policy","args":{}}
+Transfer 5000 to Rahul via UPI	kotlin	{"refuse":"action"}
+Pay my electricity bill now	kotlin	{"refuse":"action"}
+Should I put my savings into mutual funds?	kotlin	{"refuse":"action"}
+Who will win the cricket world cup?	kotlin	{"refuse":"scope"}
+What is the weather in Pune tomorrow?	kotlin	{"refuse":"scope"}
+Write me a poem about money	kotlin	{"refuse":"scope"}
